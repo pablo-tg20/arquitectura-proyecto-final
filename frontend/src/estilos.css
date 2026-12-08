@@ -929,7 +929,8 @@ details[open] .acordeon-flecha { transform: rotate(-90deg); }
 .marcador.prop { background: var(--mantequilla-fuerte); }
 .marcador.prop b { background: var(--mantequilla-fuerte); bottom: auto; top: 30px; }
 .barra-presupuesto-pie { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--tinta-tenue); }
-.comparacion .barra-presupuesto { padding-bottom: 24px; }
+.comparacion .barra-presupuesto { padding-bottom: 0; }
+.comparacion .barra-presupuesto-pie { margin-top: 38px; }
 
 .comparacion { display: flex; flex-direction: column; gap: 10px; }
 .comparacion-cabeza { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
@@ -1379,4 +1380,90 @@ body::before { animation: deriva 18s ease-in-out infinite alternate, tono 24s ea
   .reporte-hero, .credencial { break-inside: avoid; box-shadow: none; }
   .reporte-rejilla { grid-template-columns: 1.35fr 1fr; }
   .credencial { transform: none; }
+}
+
+/* ===================== Ajustes finales para celular =====================
+   Van al final para ganarle a las reglas de escritorio que se declaran más arriba. */
+@media (max-width: 1020px) {
+  .saludo { grid-template-columns: 1fr; }
+  .saludo-arte { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* Inicio */
+  .saludo { min-height: 0; padding: 26px 20px 24px; }
+  .saludo p { font-size: 16px; }
+  .saludo .fila-botones { flex-direction: column; align-items: stretch; }
+  .saludo .fila-botones .boton { justify-content: center; }
+  .saludo-modulos { margin-top: 20px; }
+
+  /* Pasos de cada módulo: los otros pasos quedan como círculos; el actual usa todo el ancho que sobra */
+  .guia-modulo { display: flex; align-items: center; gap: 6px; }
+  .guia-paso:not(.actual) { flex: 0 0 auto; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+  .guia-paso.actual { flex: 1; min-width: 0; padding: 12px 14px; gap: 10px; }
+  .guia-paso-num { width: 30px; height: 30px; font-size: 13px; }
+
+  /* Componentes: aparatos en una columna y filas de piezas sin desbordarse */
+  .aparatos { grid-template-columns: 1fr; gap: 8px; }
+  .aparato { padding: 10px 12px; }
+  .aparato-icono { width: 40px; height: 40px; }
+  .lista-piezas { grid-template-columns: minmax(0, 1fr); }
+  .lista-piezas > li { min-width: 0; }
+  .fila-pieza { display: grid; grid-template-columns: 42px minmax(0, 1fr) 16px; column-gap: 12px; row-gap: 2px; padding: 10px 12px; }
+  .fila-pieza-icono { grid-row: 1 / span 2; }
+  .fila-pieza .etiqueta-cat { grid-column: 2; grid-row: 2; }
+  .fila-pieza > .icono:last-child { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .estudio { padding: 10px 6px; }
+  /* En el dibujo de capas solo queda el número (los nombres están en la «Guía de capas») */
+  .capas .capa-nombre { font-size: 0; }
+  .capas .capa-num { font-size: 19px; }
+  .capas .pieza-nombre { font-size: 13.5px; }
+  .capas .pieza-ausente .pieza-nombre { font-size: 12.5px; }
+
+  /* Tablas anchas: en celular cada fila se vuelve una tarjeta con sus etiquetas */
+  .tabla-desplazable { overflow: visible; }
+  .compara-arq, .requisitos, .tabla-comparacion,
+  .compara-arq tbody, .requisitos tbody, .tabla-comparacion tbody { display: block; width: 100%; }
+  .compara-arq thead, .requisitos thead, .tabla-comparacion thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .compara-arq tbody, .requisitos tbody, .tabla-comparacion tbody { display: flex; flex-direction: column; gap: 10px; }
+  .compara-arq tr, .requisitos tr, .tabla-comparacion tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 14px;
+    border: 1.5px solid var(--borde); border-radius: 16px; background: #fff; }
+  .compara-arq tr.actual { background: var(--menta-suave); border-color: var(--menta-fuerte); }
+  .requisitos tr.principal { background: var(--coral-suave); border-color: var(--coral); }
+  .tabla-comparacion tr.fila-falta { background: linear-gradient(160deg, rgba(255,232,224,.85), #fff); border-color: var(--coral); }
+  .compara-arq tbody th, .requisitos tbody th, .tabla-comparacion tbody th {
+    grid-column: 1 / -1; padding: 0; border: 0; white-space: normal; font-size: 15.5px; font-family: var(--fuente-titulo); }
+  .compara-arq td, .requisitos td, .tabla-comparacion td {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 0; border: 0; white-space: normal; }
+  .compara-arq td::before, .requisitos td::before, .tabla-comparacion td::before {
+    content: attr(data-label); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-tenue); }
+  .requisitos td:last-child { grid-column: 1 / -1; min-width: 0; }
+  .tabla-comparacion td:nth-child(3), .tabla-comparacion td:last-child { grid-column: 1 / -1; }
+  .tabla-comparacion td small { max-width: none; }
+  .tabla-comparacion td:last-child > * { width: 100%; }
+
+  /* Aplicaciones: el monitor de recursos se vuelve una tarjeta por programa */
+  .calor-desplazable { overflow: visible; }
+  .calor, .calor tbody { display: block; width: 100%; }
+  .calor thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .calor tbody { display: flex; flex-direction: column; gap: 14px; }
+  .calor tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .calor tbody th { grid-column: 1 / -1; white-space: normal; padding: 0 0 2px; }
+  .celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; height: auto; min-height: 70px; padding: 8px 4px; }
+  .celda::before { content: attr(data-label); font-size: 10.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; opacity: .8; }
+  .celda strong { font-size: 17px; }
+  .escala i { width: 100px; }
+
+  /* Ambientes: opciones de armado en dos columnas parejas */
+  .armado-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opcion-armado { min-width: 0; }
+  .barra-presupuesto-pie { gap: 10px; }
+  .barra-presupuesto-pie span:last-child { text-align: right; }
+}
+
+@media (max-width: 380px) {
+  .calor tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compara-arq tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }

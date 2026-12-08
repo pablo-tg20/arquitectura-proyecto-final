@@ -2,6 +2,8 @@
 // energía → tarjeta madre → CPU y caché → memoria y almacenamiento → gráficos → entrada/salida.
 // Tocar una pieza la levanta y dibuja arcos hacia las piezas con las que se comunica.
 
+import { useEffect, useState } from 'react'
+
 // Proyección dimétrica: x a lo largo de la capa (0–10), y a lo hondo (0–4), z = altura en px
 const A = 22.5
 const B = 7.8
@@ -10,6 +12,20 @@ const ARRIBA = 46
 const SEPARACION = 96
 const ANCHO = 10
 const FONDO = 4
+
+
+// En celular se recorta el margen izquierdo (ahí solo quedan los números de capa) para que el dibujo se vea más grande
+const CONSULTA_MOVIL = '(max-width: 760px)'
+function useMovil() {
+  const [movil, setMovil] = useState(() => typeof window !== 'undefined' && window.matchMedia(CONSULTA_MOVIL).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(CONSULTA_MOVIL)
+    const cambiar = () => setMovil(mq.matches)
+    mq.addEventListener('change', cambiar)
+    return () => mq.removeEventListener('change', cambiar)
+  }, [])
+  return movil
+}
 
 export const CAPAS = [
   { id: 'energia', nombre: 'Energía' },
@@ -101,6 +117,7 @@ function Bloque({ capa, x0, y0, x1, y1, z, h, id }) {
 }
 
 export default function Capas({ seleccion, relaciones, categorias, coincidencias, ausentes = [], alElegir }) {
+  const movil = useMovil()
   const faltan = new Set(ausentes)
   const vecinos = new Set(relaciones[seleccion] || [])
   const todasRelacionadas = seleccion === 'placa'
@@ -134,7 +151,7 @@ export default function Capas({ seleccion, relaciones, categorias, coincidencias
   const origen = seleccion ? enganche(seleccion) : null
 
   return (
-    <svg className={`capas ${seleccion ? 'con-seleccion' : ''}`} viewBox="0 0 600 660" role="group" aria-label="Vista en capas de la computadora. Elige una pieza para ver su ficha.">
+    <svg className={`capas ${seleccion ? 'con-seleccion' : ''}`} viewBox={movil ? "100 0 400 660" : "0 0 600 660"} role="group" aria-label="Vista en capas de la computadora. Elige una pieza para ver su ficha.">
       {/* Guías verticales de la explosión */}
       <g className="guias" aria-hidden="true">
         {[[0, 0], [ANCHO, 0], [ANCHO, FONDO], [0, FONDO]].map(([x, y]) => {

@@ -34,6 +34,7 @@ function TablaUso({ r }) {
               {a.lecturas.map((l) => (
                 <td
                   key={l.recurso}
+                  data-label={r.recursos[l.recurso]}
                   className={`celda ${l.porcentaje >= 75 ? 'clara' : ''} ${r.mas_exige[l.recurso] === a.id ? 'lider' : ''}`}
                   style={{ background: fondo(l.porcentaje) }}
                   title={`${a.nombre} · ${r.recursos[l.recurso]}: ${l.valor} ${l.unidad} (${l.porcentaje} % del equipo)`}
@@ -181,9 +182,9 @@ export default function Aplicaciones() {
                         {a.lecturas.map((l) => (
                           <tr key={l.recurso} className={l.recurso === a.dominante ? 'principal' : ''}>
                             <th scope="row">{resultado.recursos[l.recurso]}</th>
-                            <td>{l.minimo}</td>
-                            <td><strong>{l.recomendado}</strong></td>
-                            <td>{l.por_que}</td>
+                            <td data-label="Mínimo">{l.minimo}</td>
+                            <td data-label="Recomendado"><strong>{l.recomendado}</strong></td>
+                            <td data-label="¿Por qué lo usa?">{l.por_que}</td>
                           </tr>
                         ))}
                       </tbody>

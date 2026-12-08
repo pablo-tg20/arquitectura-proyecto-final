@@ -24,10 +24,10 @@ function Opcion({ elegida, titulo, children, texto }) {
   )
 }
 
-const Caja = ({ x, y, w, h, texto, c = '#1e66d0', suave = '#e2f0ff' }) => (
+const Caja = ({ x, y, w, h, texto, c = '#1e66d0', suave = '#e2f0ff', letra }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} rx="8" fill={suave} stroke={c} strokeWidth="2" />
-    <text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="arq-texto" fill={c}>{texto}</text>
+    <text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="arq-texto" fill={c} style={letra ? { fontSize: letra } : undefined}>{texto}</text>
   </g>
 )
 
@@ -41,9 +41,9 @@ function Isa({ a }) {
       </Opcion>
       <Opcion elegida={a.isa === 'RISC'} titulo="RISC" texto="Muchas instrucciones pequeñas y rápidas. Gastan menos energía; así trabajan los chips ARM.">
         <svg viewBox="0 0 220 90">
-          <Caja x={8} y={28} w={62} h={34} texto="CARGAR" c="#0b8a7c" suave="#dcfaf5" />
-          <Caja x={79} y={28} w={62} h={34} texto="SUMAR" c="#0b8a7c" suave="#dcfaf5" />
-          <Caja x={150} y={28} w={62} h={34} texto="GUARDAR" c="#0b8a7c" suave="#dcfaf5" />
+          <Caja x={4} y={28} w={66} h={34} texto="CARGAR" c="#0b8a7c" suave="#dcfaf5" letra={10.5} />
+          <Caja x={77} y={28} w={66} h={34} texto="SUMAR" c="#0b8a7c" suave="#dcfaf5" letra={10.5} />
+          <Caja x={150} y={28} w={66} h={34} texto="GUARDAR" c="#0b8a7c" suave="#dcfaf5" letra={10.5} />
         </svg>
       </Opcion>
     </div>
@@ -205,11 +205,11 @@ export function ComparaArquitecturas({ aparatos, actual }) {
           {aparatos.map((x) => (
             <tr key={x.id} className={x.id === actual ? 'actual' : ''}>
               <th scope="row">{x.nombre}</th>
-              <td>{x.familia}</td>
-              <td><span className={`pildora ${x.isa === 'RISC' ? 'pildora-menta' : 'pildora-coral'}`}>{x.isa}</span></td>
-              <td>{{ von_neumann: 'Von Neumann', unificada: 'Unificada', harvard: 'Harvard' }[x.memoria_tipo]}</td>
-              <td>{{ separadas: 'Piezas separadas', parcial: 'Parcial', soc: 'SoC / APU' }[x.integracion_tipo]}</td>
-              <td>{x.bits} bits</td>
+              <td data-label="Familia">{x.familia}</td>
+              <td data-label="Instrucciones"><span className={`pildora ${x.isa === 'RISC' ? 'pildora-menta' : 'pildora-coral'}`}>{x.isa}</span></td>
+              <td data-label="Memoria">{{ von_neumann: 'Von Neumann', unificada: 'Unificada', harvard: 'Harvard' }[x.memoria_tipo]}</td>
+              <td data-label="Integración">{{ separadas: 'Piezas separadas', parcial: 'Parcial', soc: 'SoC / APU' }[x.integracion_tipo]}</td>
+              <td data-label="Palabra">{x.bits} bits</td>
             </tr>
           ))}
         </tbody>

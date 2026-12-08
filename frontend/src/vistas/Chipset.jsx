@@ -367,6 +367,16 @@ function Narracion({ r, pasos, paso, reproduciendo, alPausar, alIr, alRepetir })
   )
 }
 
+// En pantallas angostas el mapa se desliza; al aparecer, se centra en el chipset (está a la mitad del dibujo)
+function centrarMapa(el) {
+  if (!el || el.dataset.centrado) return
+  el.dataset.centrado = '1'
+  requestAnimationFrame(() => {
+    const sobra = el.scrollWidth - el.clientWidth
+    if (sobra > 0) el.scrollLeft = sobra / 2
+  })
+}
+
 export default function Chipset() {
   const { datos, cargando, error, recargar } = usePeticion(api.mapa)
   const [elegida, setElegida] = useState('chipset')
@@ -484,7 +494,7 @@ export default function Chipset() {
 
       <section className="escena" ref={escena}>
         <div className="tarjeta mapa-tarjeta">
-          <div className="mapa-desplazable">
+          <div className="mapa-desplazable" ref={centrarMapa}>
             <Mapa datos={datos} elegida={elegida} enfocar={tocoEstacion} alElegir={(id) => { setElegida(id); setTocoEstacion(true) }} fase={fase} />
           </div>
           <p className="solo-movil texto-suave centro">Desliza el mapa hacia los lados para verlo completo →</p>

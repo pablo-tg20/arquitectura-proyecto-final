@@ -320,14 +320,14 @@ export default function Ambientes() {
                     {resultado.filas.map((f) => (
                       <tr key={f.recurso} className={`fila-${ESTADO[f.estado].clase}`}>
                         <th scope="row"><Icono nombre={ICONO_RECURSO[f.recurso]} tamano={17} /> {f.nombre}</th>
-                        <td>{f.necesita}</td>
-                        <td>
+                        <td data-label="Necesita">{f.necesita}</td>
+                        <td data-label="Tu equipo">
                           <span className={`estado-pieza ${ESTADO[f.estado].clase}`}>{ESTADO[f.estado].texto}</span>
                           <strong>{f.tuyo}</strong>
                           <small>{f.mensaje}</small>
                         </td>
-                        <td><strong>{f.propuesta}</strong></td>
-                        <td><Niveles fila={f} /></td>
+                        <td data-label="Propuesta"><strong>{f.propuesta}</strong></td>
+                        <td data-label="Niveles"><Niveles fila={f} /></td>
                       </tr>
                     ))}
                   </tbody>
