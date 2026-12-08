@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from servicios import EntradaInvalida, buses, escenarios, evaluacion, explorador, programas
@@ -148,3 +149,10 @@ def caso(cuerpo: RespuestaCaso):
 @app.post("/api/evaluacion/resultado")
 def resultado(cuerpo: Entrega):
     return evaluacion.resultado(cuerpo.parejas, cuerpo.casos)
+
+
+# Producción: si existe la página compilada (frontend/dist), FastAPI la sirve en la misma URL que la API.
+# Las rutas /api/* se declaran arriba, así que tienen prioridad sobre los archivos estáticos.
+_dist = os.environ.get("SILICIO_DIST") or os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
+if os.path.isdir(_dist):
+    app.mount("/", StaticFiles(directory=_dist, html=True), name="pagina")

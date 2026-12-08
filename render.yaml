@@ -1,0 +1,9 @@
+# Blueprint de Render: un solo servicio web (Docker) que sirve la página y la API.
+services:
+  - type: web
+    name: silicio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    autoDeploy: true
