@@ -1,0 +1,55 @@
+{
+  // Ctrl + Shift + B  →  «Silicio: arrancar todo» (servidor y página al mismo tiempo)
+  // La primera vez corre «Silicio: preparar» desde Terminal > Ejecutar tarea…
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Silicio: servidor",
+      "type": "shell",
+      "command": "venv/bin/python -m uvicorn app:app --reload --port 8010",
+      "windows": { "command": ".\\venv\\Scripts\\python.exe -m uvicorn app:app --reload --port 8010" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": { "group": "silicio", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Silicio: página",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "group": "silicio", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Silicio: arrancar todo",
+      "detail": "Servidor FastAPI (8010) + página Vite (5180)",
+      "dependsOn": ["Silicio: servidor", "Silicio: página"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Silicio: preparar",
+      "detail": "Crea el entorno de Python e instala lo necesario (solo la primera vez)",
+      "type": "shell",
+      "command": "python3 -m venv backend/venv && backend/venv/bin/pip install -r backend/requirements.txt && cd frontend && npm install",
+      "windows": { "command": "python -m venv backend\\venv; .\\backend\\venv\\Scripts\\pip.exe install -r backend\\requirements.txt; cd frontend; npm install" },
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Silicio: pruebas",
+      "detail": "Corre las pruebas del servidor",
+      "type": "shell",
+      "command": "venv/bin/python -m pytest -q",
+      "windows": { "command": ".\\venv\\Scripts\\python.exe -m pytest -q" },
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}
